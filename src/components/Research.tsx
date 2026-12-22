@@ -4,6 +4,7 @@ import type { Language } from '../i18n/LanguageContext'
 import { books, type MarkdownBlock } from '../lib/books'
 import { MarkdownBlockView } from './MarkdownBlockView'
 import PointArt from './PointArt'
+import Publications from './Publications'
 
 const shapes = ['sphere', 'surface', 'ring'] as const
 
@@ -25,6 +26,8 @@ export function ResearchArchive({ language }: { language: Language }) {
   return <section className="document archive">
     <a className="back" href="#research"><ArrowLeft aria-hidden="true" />{zh ? '研究精选' : 'Selected research'}</a>
     <h1>{zh ? '全部研究' : 'All research'}</h1>
+    <Publications language={language} />
+    <h2>{zh ? '研究项目' : 'Projects'}</h2>
     {research.map(entry => <Entry key={entry.title} blocks={entry.blocks} />)}
     <h2>{zh ? '专利' : 'Patents'}</h2>
     {patents.map(entry => <Entry key={entry.title} blocks={entry.blocks} />)}

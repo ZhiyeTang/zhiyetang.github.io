@@ -95,7 +95,7 @@ html:lang(en) h1 { letter-spacing: -.044em; font-weight: 640; }
 h3 { font-size: 22px; font-weight: 600; margin: 24px 0 9px; }
 p { color: var(--copy); font-size: 16px; line-height: 1.84; text-wrap: pretty; }
 .intro p { font-size: 17px; max-width: 31em; }
-.links { gap: 25px; margin-top: 19px; }
+.links { flex-wrap: wrap; gap: 0 24px; margin-top: 19px; }
 .links a { display: flex; align-items: center; gap: 7px; color: #cbddea; font-size: 15px; min-height: 36px; }
 .links svg { font-size: 20px; }
 .links a:hover, .bio a:hover { color: var(--pink); }
@@ -206,7 +206,7 @@ footer svg, .section-head svg { color: var(--cyan); font-size: 20px; }
 .profile .alias { font-size: 13px; }
 .profile h3 { font-size: 19px; margin: 21px 0 15px; }
 .profile p { font-size: 15px; line-height: 1.8; }
-.profile .links { gap: 18px; }
+.profile .links { display: grid; grid-template-columns: auto auto; justify-content: start; gap: 0 24px; }
 .profile .links a { font-size: 14px; }
 .section-head .all { font-size: 14px; gap: 9px; color: var(--cyan); margin-bottom: 18px; }
 .split .research { display: grid; grid-template-rows: auto repeat(3, 1fr); }
@@ -296,7 +296,7 @@ body:has(dialog[open]) { overflow: hidden; }
   .project > strong { min-width: 77px; font-size: 17px; }
   .split { gap: 4%; }
   .profile { padding-right: 9%; }
-  .profile .links { flex-wrap: wrap; gap: 12px; }
+  .profile .links { display: flex; gap: 12px; }
   .profile .links span { display: none; }
   .profile .links a { width: 36px; }
   .profile .links svg { font-size: 24px; }
@@ -306,6 +306,10 @@ body:has(dialog[open]) { overflow: hidden; }
   .intro p { font-size: 16px; }
   .profile p { font-size: 15px; }
   .mesh { right: -4.5%; }
+}
+
+@media (min-width: 731px) and (max-width: 960px) {
+  .studio .links { display: grid; grid-template-columns: auto auto; justify-content: start; }
 }
 
 @media (max-width: 900px) {
@@ -330,7 +334,7 @@ body:has(dialog[open]) { overflow: hidden; }
   .profile h1, :lang(en) .profile h1 { font-size: 39px; }
   .profile h3 { font-size: 17px; }
   .split .project canvas { width: 22%; }
-  .links { gap: 18px; }
+  .links { gap: 0 16px; }
   h2 { font-size: 21px; }
   .split .section-head h2 small { display: none; }
 }
@@ -360,7 +364,13 @@ body:has(dialog[open]) { overflow: hidden; }
   .alias, .profile .alias, .badge .alias { font-size: 13px; letter-spacing: .24em; margin-top: 9px; }
   h3, .profile h3, .studio h3 { font-size: 19px; margin: 0 0 8px; }
   .intro p, .hero .intro p, .profile p, .duo p { font-size: 15px; max-width: none; line-height: 1.78; }
-  .links, .profile .links { gap: 24px; margin-top: 13px; }
+  .links, .profile .links {
+    display: grid;
+    grid-template-columns: auto auto;
+    justify-content: start;
+    gap: 0 32px;
+    margin-top: 13px;
+  }
   .profile .links a { width: auto; }
   .profile .links span { display: inline; }
   .profile .links svg { font-size: 20px; }
@@ -396,7 +406,7 @@ body:has(dialog[open]) { overflow: hidden; }
   .lang, header a, header button { font-size: 13px; }
   :lang(en) header a, :lang(en) header button { font-size: 12px; }
   .hero, .profile { column-gap: 12px; }
-  .links, .profile .links { gap: 14px; }
+  .links, .profile .links { column-gap: 22px; }
   .split .project { gap: 10px; }
   .project { font-size: 13px; }
   .project > strong { font-size: 15px; min-width: 65px; }

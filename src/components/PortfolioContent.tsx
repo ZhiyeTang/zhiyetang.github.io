@@ -1,4 +1,4 @@
-import { EnvelopeSimple, GithubLogo, LinkedinLogo } from '@phosphor-icons/react'
+import { EnvelopeSimple, GithubLogo, GraduationCap, LinkedinLogo } from '@phosphor-icons/react'
 import { contact, education, experience, personalInfo } from '../data'
 import type { Language } from '../i18n/LanguageContext'
 import { books } from '../lib/books'
@@ -6,6 +6,7 @@ import type { PortfolioSection } from '../SoulPortfolio'
 import { MarkdownBlockView } from './MarkdownBlockView'
 import Life from './Life'
 import PointArt from './PointArt'
+import Publications from './Publications'
 import { Projects, ResearchArchive } from './Research'
 
 const schools = [...education].sort((a, b) => b.period.localeCompare(a.period))
@@ -17,6 +18,9 @@ function Contacts({ language }: Localized) {
     <a href={'mailto:' + contact.email} aria-label={email}><EnvelopeSimple /><span>{email}</span></a>
     <a href={contact.github} target="_blank" rel="noreferrer" aria-label="GitHub"><GithubLogo /><span>GitHub</span></a>
     <a href={contact.linkedin} target="_blank" rel="noreferrer" aria-label="LinkedIn"><LinkedinLogo /><span>LinkedIn</span></a>
+    <a href={contact.scholar} target="_blank" rel="noreferrer" aria-label="Google Scholar">
+      <GraduationCap /><span>Google Scholar</span>
+    </a>
   </div>
 }
 
@@ -98,6 +102,7 @@ export default function PortfolioContent({ section, language, archive }: Props) 
             <Background language={language} />
           </section>
         </div>
+        <Publications language={language} />
       </>
     case 'experience':
       return <Experience language={language} />

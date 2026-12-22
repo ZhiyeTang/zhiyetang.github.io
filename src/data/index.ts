@@ -1,3 +1,5 @@
+import { profileId } from './scholar.json'
+
 export const personalInfo = {
   title: {
     en: 'Image Algorithm Engineer @ vivo',
@@ -48,5 +50,6 @@ export const education = [
 export const contact = {
   email: 'zhiyetang2022@foxmail.com',
   github: 'https://github.com/ZhiyeTang',
+  scholar: `https://scholar.google.com/citations?user=${profileId}`,
   linkedin: 'https://www.linkedin.com/in/zhiye-tang-05316a376/',
 };
