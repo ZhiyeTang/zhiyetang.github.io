@@ -1,0 +1,54 @@
+{
+  "profileId": "qEj-McQAAAAJ",
+  "papers": [
+    {
+      "id": "u-x6o8ySG0sC",
+      "title": "GSStream: 3D Gaussian Splatting based Volumetric Scene Streaming System",
+      "authors": "Z Tang, Q Zhang, L Zhang, J Hou, Y Yang, X Wang",
+      "venue": "arXiv preprint arXiv:2603.09718",
+      "year": "2026"
+    },
+    {
+      "id": "9yKSN-GCB0IC",
+      "title": "ProGS: Towards Progressive Coding for 3D Gaussian Splatting",
+      "authors": "Z Tang, L Liu, S Jiao, Q Zhang, J Hou, Y Yang, X Wang",
+      "venue": "arXiv preprint arXiv:2603.09703",
+      "year": "2026"
+    },
+    {
+      "id": "u5HHmVD_uO8C",
+      "title": "RetinexGS: Enhancing 3D Gaussian Splatting for Low-Light Scenes Via Retinex-Guided Decomposition",
+      "authors": "X Wang, L Xie, Z Tang, Q Zhang, L Zou, Y Yang, W Wu",
+      "venue": "IEEE Transactions on Multimedia",
+      "year": "2026"
+    },
+    {
+      "id": "2osOgNQ5qMEC",
+      "title": "DyGSBench: The ICME 2026 Grand Challenge on Dynamic 3D Gaussian Splatting Compression",
+      "authors": "C Wang, X Li, J Yang, J Wu, J Liang, R Wang, Z Wu, Z Zheng, X Wang, X Zhang, Q Hu, J Wang, H Chen, J Zhang, Z Wu, B Yang, Z Tang, Q Zhang, X Wang, S Li, K Wang, L Li, K Yu, L Xie, S Fan, B Chen, C Luo, W Gao",
+      "venue": "2026 IEEE International Conference on Multimedia and Expo Workshops (ICMEW …",
+      "year": "2026"
+    },
+    {
+      "id": "UeHWp8X0CEIC",
+      "title": "MAT-Gaussian: Material-Aware Temporal Gaussian Field for Continuous-Time Tomographic Reconstruction",
+      "authors": "Y Xu, R Li, Z Tang, L Zou, Q Zhang, X Wang",
+      "venue": "The 41st Annual AAAI Conference on Artificial Intelligence (AAAI)",
+      "year": "2026"
+    },
+    {
+      "id": "qjMakFHDy7sC",
+      "title": "Geometry-Adaptive 3D Convex Polyhedron for Tomographic Reconstruction",
+      "authors": "Y Xu, R Li, Z Tang, L Zou, X Wang",
+      "venue": "2026 IEEE International Conference on Multimedia and Expo (ICME 2026)",
+      "year": "2026"
+    },
+    {
+      "id": "d1gkVwhDpl0C",
+      "title": "Eye Fixation and Saliency Field based Greedy Method for Volumetric Video Streaming",
+      "authors": "Z Tang, K Wang, Q Zhang, H Mo, Y Gao, L Zhang, J Li, X Wang",
+      "venue": "2025 International Symposium on Machine Learning and Media Computing (MLMC), 1-7",
+      "year": "2025"
+    }
+  ]
+}

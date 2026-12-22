@@ -5,6 +5,7 @@
   "type": "module",
   "scripts": {
     "dev": "vite",
+    "sync:scholar": "python3 scripts/sync-scholar.py",
     "build": "tsc -b && vite build",
     "preview": "vite preview"
   },
