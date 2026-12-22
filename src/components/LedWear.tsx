@@ -7,19 +7,17 @@ const surge = { gain: [3.4, .38, 2.8], duration: 112 }
 function pickSpot(board: HTMLElement, opening: boolean) {
   const pitch = parseFloat(getComputedStyle(board).getPropertyValue('--led-pitch'))
   const screen = board.getBoundingClientRect()
-  const panel = board.querySelector('.portfolio-panel')
-  const panelBounds = panel?.getBoundingClientRect()
   const range = new Range()
   const areas = []
 
-  for (const element of board.querySelectorAll('h1, h2, h3, .portfolio-tab[aria-selected="true"]')) {
-    const clip = panel?.contains(element) && panelBounds ? panelBounds : screen
+  for (const element of board.querySelectorAll('h1, h2, h3, nav a[aria-current="page"]')) {
+    if (element.closest('dialog')) continue
     range.selectNodeContents(element)
     for (const rect of range.getClientRects()) {
-      const left = Math.max(clip.left, rect.left)
-      const right = Math.min(clip.right, rect.right)
-      const top = Math.max(clip.top, rect.top)
-      const bottom = Math.min(clip.bottom, rect.bottom)
+      const left = Math.max(screen.left, rect.left)
+      const right = Math.min(screen.right, rect.right)
+      const top = Math.max(0, screen.top, rect.top)
+      const bottom = Math.min(window.innerHeight, screen.bottom, rect.bottom)
       if (right > left && bottom > top) {
         areas.push({ left, top, width: right - left, height: bottom - top, headline: element.tagName === 'H1' })
       }
@@ -102,7 +100,6 @@ export default function LedWear({ emission }: { emission: RefObject<HTMLDivEleme
   }, [emission])
 
   return <div className="portfolio-wear" aria-hidden="true">
-    <i /><i /><i /><i /><i />
     <svg width="0" height="0">
       <filter id={pulseFilter} filterUnits="userSpaceOnUse" x="0" y="0" width="100%" height="100%" colorInterpolationFilters="sRGB">
         {/* Change the existing emission only within the selected strip. */}

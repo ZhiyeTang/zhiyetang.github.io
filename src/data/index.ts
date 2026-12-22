@@ -3,9 +3,19 @@ export const personalInfo = {
     en: 'Image Algorithm Engineer @ vivo',
     zh: 'vivo 影像算法工程师',
   },
+  intro: {
+    zh: ['我研究如何让手机理解影像。', '工作之外，我听灵魂乐和放克，也写随笔。'],
+    en: ['I work on helping phones understand images.', 'Outside work, I listen to soul and funk, and write the occasional essay.'],
+  },
   bio: {
-    en: 'Image Algorithm Engineer at [vivo](https://www.vivo.com/en?from=cn), focusing on the cutting-edge pre-research and on-device deployment of Multimodal Large Language Models (MLLMs). My core work encompasses LLM-driven automated data engineering, on-device model deployment, and exploring Agentic workflows. Previously, I earned my Master\'s degree from Shenzhen University, under the supervision of [Prof. Xu WANG](https://scholar.google.com/citations?user=XNDHhIEAAAAJ&hl=en), where I focused on the efficient coding and transmission of 3D Gaussian Splatting (3DGS). I am passionate about bridging state-of-the-art algorithms with real-world business scenarios.',
-    zh: '[vivo](https://www.vivo.com.cn/)影像算法工程师，主要从事多模态大语言模型（MLLM）的前沿预研与端侧部署。核心工作包括基于LLM的自动化数据工程、端侧模型部署，以及探索Agentic工作流。此前于深圳大学攻读硕士学位，在[王旭教授](https://csse.szu.edu.cn/pages/user/index?id=556)的指导下，专注于3D高斯泼溅（3DGS）的高效编码与传输。我热衷于将最先进的算法与实际业务场景相结合。',
+    zh: [
+      '我在 [vivo](https://www.vivo.com.cn/) 研究多模态大语言模型，探索如何让模型在手机上运行。我也用大模型自动处理数据，探索智能体工作流。',
+      '硕士就读于深圳大学，师从[王旭教授](https://csse.szu.edu.cn/pages/user/index?id=556)，研究如何更高效地编码和传输 3D 高斯泼溅（3DGS）数据。',
+    ],
+    en: [
+      'At [vivo](https://www.vivo.com/en?from=cn), I research multimodal language models and deploy them on phones. I also work on automated data processing with LLMs and agent workflows.',
+      'For my master’s at Shenzhen University, I worked with [Prof. Xu Wang](https://scholar.google.com/citations?user=XNDHhIEAAAAJ&hl=en) on efficient coding and transmission for 3D Gaussian Splatting.',
+    ],
   },
 };
 
