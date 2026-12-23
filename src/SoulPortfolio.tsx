@@ -10,10 +10,10 @@ gsap.registerPlugin(useGSAP)
 
 const pages = [
   { id: 'intro', en: 'About', zh: '简介' },
-  { id: 'experience', en: 'Work', zh: '经历' },
-  { id: 'research', en: 'Lab', zh: '研究' },
+  { id: 'experience', en: 'Experience', zh: '经历' },
+  { id: 'research', en: 'Research', zh: '研究' },
   { id: 'life', en: 'Life', zh: '生活' },
-  { id: 'essays', en: 'Notes', zh: '随笔' },
+  { id: 'essays', en: 'Essay', zh: '随笔' },
   { id: 'contact', en: 'Contact', zh: '联系' },
 ] as const
 

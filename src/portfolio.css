@@ -345,6 +345,7 @@ body:has(dialog[open]) { overflow: hidden; }
   .brand, .lang svg { display: none; }
   nav { gap: 0; flex: 1; justify-content: space-between; }
   header a, header button, .lang { font-size: 14px; }
+  html:lang(en) header a, html:lang(en) header button { font-size: clamp(11px, 3.25vw, 14px); }
   .lang { color: var(--cyan); }
   .hero, .profile {
     display: grid;
@@ -404,7 +405,6 @@ body:has(dialog[open]) { overflow: hidden; }
 @media (max-width: 379px) {
   .wrap { width: calc(100% - 32px); }
   .lang, header a, header button { font-size: 13px; }
-  :lang(en) header a, :lang(en) header button { font-size: 12px; }
   .hero, .profile { column-gap: 12px; }
   .links, .profile .links { column-gap: 22px; }
   .split .project { gap: 10px; }

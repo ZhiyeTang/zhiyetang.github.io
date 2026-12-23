@@ -116,7 +116,7 @@ export default function PortfolioContent({ section, language, archive }: Props) 
         projects={<Projects language={language} />} />
     case 'essays':
       return <section className="document">
-        <h1>{zh ? '随笔' : 'Notes'}</h1>
+        <h1>{zh ? '随笔' : 'Essay'}</h1>
         <div className="publications">
           <ul>
             <li>
