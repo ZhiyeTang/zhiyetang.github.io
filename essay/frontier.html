@@ -1,75 +1,7 @@
 <!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>The Open-Source Frontier</title>
-<style>
-:root{--paper:#fbf6e9;--red:#a33b25;--ink:#212832;--line:#d8c9b2;--size:20px}*{box-sizing:border-box}body{margin:0 auto;width:88%;max-width:1160px;background:var(--paper);color:var(--ink);font-family:Georgia,"Songti SC","STSong","Noto Serif CJK SC",serif}header,footer,.tools,summary{display:flex;align-items:center;justify-content:space-between}header{height:74px;border-bottom:1px solid var(--line);color:var(--red);font:bold 18px Georgia;position:sticky;top:0;background:var(--paper);z-index:4}header a,footer a,nav a{text-decoration:none}a,button,summary{color:var(--red)}button,summary{cursor:pointer;font:15px Georgia,"Songti SC",serif;background:none;border:0;padding:9px}button:hover,nav a:hover,summary:hover{color:var(--ink);text-decoration:underline}.tools{gap:9px}summary{list-style:none;gap:9px}summary::-webkit-details-marker{display:none}summary:before{content:"";width:16px;height:1px;background:currentColor;height:9px;background:none;border-block:solid 1.5px}#bar{position:absolute;bottom:-1px;height:2px;background:var(--red);width:0}#percent{font:14px Georgia;min-width:50px;text-align:right}nav{display:none}details[open] nav{display:block;position:absolute;right:0;top:100%;background:var(--paper);padding:16px 24px;border:1px solid var(--line);width:min(380px,100%);overflow:auto;max-height:74vh}nav a{font:16px/1.35 Georgia;color:var(--ink);display:flex;gap:14px;padding:9px 0}small,nav a.active{color:var(--red)}nav a.active{font-weight:bold}
-.hero,.layout{display:grid;grid-template-columns:72% 23%;gap:5%}.hero{align-items:center;padding:3.6% 0 2.6%}h1{font:bold min(5.16vw,68px)/1.14 Georgia,serif;margin:0;letter-spacing:-.035em}h1 span{display:block;color:var(--red)}.hero svg{color:var(--red);width:110%;justify-self:end}
-article{font-size:var(--size);line-height:1.86;min-width:0;overflow-wrap:anywhere}p{margin:0 0 .85em}article a{text-underline-offset:4px}h2,h3,figcaption{color:var(--red);line-height:1.22}h2{font-size:2.05em;margin:1.55em 0 .78em;letter-spacing:-.032em;text-wrap:balance}h3{font-size:1.18em;margin:1.7em 0 .8em}strong{color:var(--red)}.eq,blockquote{color:var(--red);margin:1em 0 1em 0;padding-left:1.2em;font-weight:bold;font-size:1.12em}blockquote{border-left:2px solid}section{scroll-margin-top:100px}hr,footer{border:0;border-top:1px solid var(--line);margin:3em 0}aside{align-self:start;position:sticky;top:114px}aside nav{display:block}aside nav a{font-size:15px;line-height:1.3;padding:7px 0;color:#665c4f}aside b{display:block;font-size:13px;color:var(--red);font-weight:normal;letter-spacing:.12em;margin:6px 0 14px}footer{padding-top:28px;color:var(--red)}figure{border-block:1px solid var(--line);margin:2em 0;padding:26px 0;font:16px/1.7 Georgia,"Songti SC",serif;break-inside:avoid}figcaption{font-weight:bold;font-size:1.35em;margin-bottom:10px}figure{font-size:clamp(16px,.85em,20px);container-type:inline-size}
-figure figcaption{margin-bottom:14px}
-.note{font-size:.9em;color:#66594b;line-height:1.7}
-.stages,.modes{display:grid;grid-template-columns:repeat(3,1fr);margin:16px 0 20px}
-.modes{grid-template-columns:1fr 1.4fr}
-figure label{position:relative;text-align:center;cursor:pointer}
-figure input{position:absolute;inset:0;width:100%;height:100%;opacity:0;margin:0;cursor:pointer;z-index:1}
-label span{display:block;color:var(--ink);background:#ede5d4;line-height:44px;font-size:1em}
-label+label span{border-left:2px solid var(--paper)}
-label:hover span{background:#e2d5bd}
-input:checked+span{color:var(--paper);background:var(--red);font-weight:bold}
-input:focus-visible+span{outline:2px solid var(--ink);outline-offset:2px}
-.stages em{font:normal .84em/1.7 "Songti SC",serif;color:var(--red);display:block}
-.stages em:before{content:"";display:block;margin:auto;border:5px solid transparent;border-bottom-color:var(--red);width:0}
-.stages{margin-bottom:8px}
-.row{display:grid;grid-template-columns:8em 1fr;align-items:center;line-height:2.1}
-.row div{background:#ede6d6}
-.row i{display:block;height:.84em;width:var(--v1);background:#b8ab94;transition:width .45s ease,background-color .25s}
-[data-stage="2"] .row i{width:var(--v2)}
-[data-stage="3"] .row i{width:var(--v3)}
-[data-stage="1"] [data-focus*="1"],[data-stage="2"] [data-focus*="2"],[data-stage="3"] [data-focus*="3"]{color:var(--red);font-weight:bold;--active:var(--red)}
-.row i{background-color:var(--active,#b8ab94)}
-#relation{display:block;text-align:center;color:var(--red);font-size:1.18em;font-weight:bold;margin:18px 0 10px}
-.payment-map{width:100%;display:block;margin:24px auto;max-width:720px}
-.payment-map.small{display:none}
-.node rect{fill:#ede5d4;stroke:#a9987f}
-.node text{font-weight:bold;fill:var(--ink);font-size:1.12em}
-.edge path{fill:none;stroke:#857867;stroke-width:1.5}
-.plain-tip{fill:#857867}.red-tip{fill:var(--red)}
-.edge text{fill:#54483a;stroke:var(--paper);stroke-width:6;paint-order:stroke;stroke-linejoin:round}
-.edge .route,.edge .pulse{display:none}
-#economy[data-mode="today"] .later,#economy[data-mode="later"] .today{display:none}
-:is(#economy[data-mode="today"] .wage,#economy[data-mode="later"] .basic,.spend) .route{display:block;stroke:var(--red);stroke-width:3}
-:is(#economy[data-mode="today"] .wage,#economy[data-mode="later"] .basic,.spend) text{fill:var(--red);font-weight:bold}
-#economy[data-mode="later"] .wage path:first-child{stroke-dasharray:4 4}
-.flow-caption{margin:10px 0}
-@keyframes transfer{to{stroke-dashoffset:-44}}
-@media(prefers-reduced-motion:no-preference){
-:is(#economy[data-mode="today"] .wage,#economy[data-mode="later"] .basic,.spend) .pulse{display:block;stroke:var(--paper);stroke-width:1.5;stroke-dasharray:4 40;animation:transfer 1.25s linear infinite}
-}
-@media(prefers-reduced-motion:reduce){.row i{transition:none}}
-.compare{display:grid;grid-template-columns:1fr 1fr;gap:8%;text-align:center;margin-top:24px}
-.compare b{font-size:1.16em}
-.compare svg{display:block;width:100%;max-width:295px;margin:15px auto;color:var(--red)}
-.compare strong{display:block;font-size:1.14em}
-.time{margin:28px 0 20px}
-.ticks{position:relative;display:flex;justify-content:space-between;line-height:1.6}
-.ticks span:nth-child(2){position:absolute;left:37.5%;transform:translateX(-50%);color:var(--red)}
-.span{display:grid;grid-template-columns:3fr 5fr;margin:8px 0;text-align:center;font-weight:bold;color:var(--paper);line-height:2.6}
-.span span{background:var(--ink)}
-.span span+span{background:var(--red)}
-@container (max-width:520px){
-  .payment-map.large{display:none}.payment-map.small{display:block}
-  .stages span,.modes span{font-size:clamp(13px,4cqw,16px)}
-  .stages em{font-size:clamp(12px,3.65cqw,15px)}
-  .row{font-size:clamp(14px,4cqw,17px);grid-template-columns:7.2em 1fr}
-  #relation{font-size:clamp(15px,4.35cqw,18px)}
-  .compare{gap:4%;font-size:clamp(14px,4cqw,16px)}
-  .span,.ticks{font-size:clamp(13px,3.7cqw,16px)}
-}
-@media print{.pulse{display:none!important}}
-@media(max-width:1000px){.layout{display:block}aside{display:none}article{font-size:calc(var(--size) - 1px)}header{height:60px}}
-@media(max-width:700px){.hero{display:block;padding:34px 0 24px}.hero svg{display:none}h1{font-size:7.2vw;line-height:1.23}article{font-size:calc(var(--size) - 2px)}h2{font-size:1.68em}.tools{gap:0}header{font-size:15px}button,summary{font-size:14px;padding:8px}#percent{min-width:42px}.eq{font-size:.91em;padding:0}h3{line-height:1.5}}
-@media print{header{position:static;height:42px}.layout{display:block}.tools,aside,input,#bar,footer{display:none}article{font-size:12pt}body{width:auto}h2,h3{break-after:avoid}*{print-color-adjust:exact}}
-.hero>div{width:fit-content;max-width:100%}
-.byline{margin:.85em 0 0;text-align:right;font:italic 400 clamp(16px,1.65vw,22px)/1.45 Georgia,"Times New Roman",serif;color:var(--ink)}
-</style>
-<header data-ui id="head"><a href="/#essays">ESSAY　01</a><div class="tools"><button id="less" aria-label="减小字号">A−</button><button id="more" aria-label="增大字号">A+</button><details><summary>目录</summary><nav id="menu" aria-label="章节目录"><a href="#ch0"><small>01</small>Three Milestones</a><a href="#ch1"><small>02</small>As a Communist</a><a href="#ch2"><small>03</small>Patched Capitalism</a><a href="#ch3"><small>04</small>What If Marx Was Wrong?</a><a href="#ch4"><small>05</small>Pace the Frontier, but for Whom?</a><a href="#ch5"><small>06</small>Who Gets to Defend Themselves?</a><a href="#ch6"><small>07</small>When Intelligence Becomes as Cheap as Water</a><a href="#ch7"><small>08</small>A World Where Everyone Creates</a><a href="#ch8"><small>09</small>Who Owns the Means of Production?</a><a href="#ch9"><small>10</small>We Must Accelerate the Open-Source Frontier</a><a href="#ch10"><small>11</small>Epilogue</a></nav></details><span id="percent">0%</span></div><div id="bar"></div></header>
+<link rel="stylesheet" href="frontier.css">
+<link rel="alternate" hreflang="en" href="frontier-en.html">
+<header data-ui id="head"><a href="/essay/">ESSAY　01</a><div class="tools"><a id="language" class="language" lang="en" hreflang="en" href="frontier-en.html">EN</a><button id="less" aria-label="减小字号">A−</button><button id="more" aria-label="增大字号">A+</button><details><summary>目录</summary><nav id="menu" aria-label="章节目录"><a href="#ch0"><small>01</small>Three Milestones</a><a href="#ch1"><small>02</small>As a Communist</a><a href="#ch2"><small>03</small>Patched Capitalism</a><a href="#ch3"><small>04</small>What If Marx Was Wrong?</a><a href="#ch4"><small>05</small>Pace the Frontier, but for Whom?</a><a href="#ch5"><small>06</small>Who Gets to Defend Themselves?</a><a href="#ch6"><small>07</small>When Intelligence Becomes as Cheap as Water</a><a href="#ch7"><small>08</small>A World Where Everyone Creates</a><a href="#ch8"><small>09</small>Who Owns the Means of Production?</a><a href="#ch9"><small>10</small>We Must Accelerate the Open-Source Frontier</a><a href="#ch10"><small>11</small>Epilogue</a></nav></details><span id="percent">0%</span></div><div id="bar"></div></header>
 <div id="top" style="position:absolute;top:0"></div>
 <div class="hero"><div lang="en"><h1>We Must Accelerate the <span>Open-Source Frontier</span></h1><div class="byline" aria-label="Authors">Zhiye Tang &amp; GPT-6.3 Astra</div></div><svg viewBox="0 0 330 245" role="img" aria-label="个人计算机里的工厂" fill="var(--paper)" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round">
 <defs><pattern id="tone" width="4" height="4" patternUnits="userSpaceOnUse"><circle cx="1" cy="1" r=".84" fill="currentColor" stroke="none"/><circle cx="3" cy="3" r=".84" fill="currentColor" stroke="none"/></pattern><pattern id="lines" width="3" height="3" patternUnits="userSpaceOnUse"><path d="M0 0h3" stroke-width="2"/></pattern></defs>
@@ -474,30 +406,4 @@ input:focus-visible+span{outline:2px solid var(--ink);outline-offset:2px}
 <p><strong>We Must Accelerate the Open-Source Frontier.</strong></p>
 </section></article><aside data-ui><b>目 录　/　CONTENTS</b></aside></div>
 <footer>ESSAY　01<a href="#top">回到开头 ↑</a></footer>
-<script>
-const $=id=>document.getElementById(id),d=document.querySelector('details'),rail=$('menu').cloneNode(true)
-rail.removeAttribute('id');document.querySelector('aside').append(rail)
-document.addEventListener('click',e=>{if(!e.target.closest('summary')) d.open=false})
-document.addEventListener('keydown',e=>{if(e.key==='Escape'&&d.open){d.open=false;d.querySelector('summary').focus()}})
-let size=20
-function resize(v){size=Math.max(18,Math.min(26,size+v));document.documentElement.style.setProperty('--size',size+'px');update()}
-$('less').onclick=()=>resize(-2);$('more').onclick=()=>resize(2)
-const chapters=[...document.querySelectorAll('section')]
-let last=-2
-function update(){
-let p=Math.max(0,Math.min(100,Math.round(scrollY/(document.documentElement.scrollHeight-innerHeight)*100)))+'%'
-$('bar').style.width=$('percent').textContent=p
-let i=chapters.filter(x=>x.getBoundingClientRect().top<innerHeight*.35).length-1
-if(i!==last){document.querySelectorAll('nav a').forEach(a=>a.classList.toggle('active',a.hash==='#ch'+i));last=i}}
-addEventListener('scroll',update,{passive:true});addEventListener('resize',update)
-function drawFigures(){
-  const stage=document.querySelector('input[name="stage"]:checked')
-  $('productivity').dataset.stage=stage.value
-  $('relation').textContent=stage.dataset.relation
-  $('economy').dataset.mode=document.querySelector('input[name="economy"]:checked').value
-  update()
-}
-document.querySelectorAll('figure input').forEach(input=>input.addEventListener('change',drawFigures))
-addEventListener('pageshow',drawFigures)
-drawFigures()
-</script></html>
+<script src="frontier.js"></script></html>
