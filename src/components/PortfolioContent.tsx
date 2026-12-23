@@ -1,4 +1,4 @@
-import { EnvelopeSimple, GithubLogo, GraduationCap, LinkedinLogo } from '@phosphor-icons/react'
+import { ArrowRight, EnvelopeSimple, GithubLogo, GraduationCap, LinkedinLogo } from '@phosphor-icons/react'
 import { contact, education, experience, personalInfo } from '../data'
 import type { Language } from '../i18n/LanguageContext'
 import { books } from '../lib/books'
@@ -117,7 +117,23 @@ export default function PortfolioContent({ section, language, archive }: Props) 
     case 'essays':
       return <section className="document">
         <h1>{zh ? '随笔' : 'Notes'}</h1>
-        <p>{zh ? '暂时还没有公开的随笔。' : 'No published notes yet.'}</p>
+        <div className="publications">
+          <ul>
+            <li>
+              <a href="/notes/frontier.html" hrefLang="zh-CN">
+                <span className="publication-meta">
+                  <span>01</span>
+                  <span>{zh ? '中文' : 'Chinese'}</span>
+                </span>
+                <span lang="en">
+                  <strong>We Must Accelerate the Open-Source Frontier</strong>
+                  <span className="authors">Zhiye Tang &amp; GPT-6.3 Astra</span>
+                </span>
+                <ArrowRight size={19} aria-hidden="true" />
+              </a>
+            </li>
+          </ul>
+        </div>
       </section>
     case 'contact':
       return <section className="document">
