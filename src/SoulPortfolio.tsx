@@ -1,4 +1,4 @@
-import { useEffect, useLayoutEffect, useRef, useState, type KeyboardEvent } from 'react'
+import { useEffect, useLayoutEffect, useRef, useState, type KeyboardEvent, type MouseEvent } from 'react'
 import { ArrowRight, Globe } from '@phosphor-icons/react'
 import { useGSAP } from '@gsap/react'
 import { gsap } from 'gsap'
@@ -9,20 +9,20 @@ import PortfolioContent from './components/PortfolioContent'
 gsap.registerPlugin(useGSAP)
 
 const pages = [
-  { id: 'intro', en: 'About', zh: '简介' },
+  { id: 'about', en: 'About', zh: '简介' },
   { id: 'experience', en: 'Experience', zh: '经历' },
   { id: 'research', en: 'Research', zh: '研究' },
   { id: 'life', en: 'Life', zh: '生活' },
-  { id: 'essays', en: 'Essay', zh: '随笔' },
+  { id: 'essay', en: 'Essay', zh: '随笔' },
   { id: 'contact', en: 'Contact', zh: '联系' },
 ] as const
 
 export type PortfolioSection = typeof pages[number]['id']
 
 function pageFromUrl() {
-  const [, name, number] = /^#([a-z]+)(?:\/([1-9]\d*))?$/.exec(location.hash) ?? []
+  const [, name, subpage] = location.pathname.split('/')
   const page = pages.find(item => item.id === name) ?? pages[0]
-  return { page, archive: page.id === 'research' && Number(number) > 1 }
+  return { page, archive: page.id === 'research' && subpage === 'archive' }
 }
 
 export default function SoulPortfolio() {
@@ -36,8 +36,8 @@ export default function SoulPortfolio() {
 
   useEffect(() => {
     const readAddress = () => setAddress(pageFromUrl())
-    window.addEventListener('hashchange', readAddress)
-    return () => window.removeEventListener('hashchange', readAddress)
+    window.addEventListener('popstate', readAddress)
+    return () => window.removeEventListener('popstate', readAddress)
   }, [])
 
   useLayoutEffect(() => {
@@ -47,7 +47,7 @@ export default function SoulPortfolio() {
 
   useLayoutEffect(() => {
     window.scrollTo(0, 0)
-    if (!frame.current?.querySelector('nav')?.contains(document.activeElement) && location.hash) {
+    if (!frame.current?.querySelector('nav')?.contains(document.activeElement) && location.pathname !== '/') {
       main.current?.focus({ preventScroll: true })
     }
   }, [page, archive])
@@ -56,6 +56,16 @@ export default function SoulPortfolio() {
     if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return
     gsap.from(main.current, { opacity: .8, duration: .18, clearProps: 'opacity' })
   }, { scope: frame, dependencies: [page, archive], revertOnUpdate: true })
+
+  function onPageClick(event: MouseEvent<HTMLDivElement>) {
+    if (event.defaultPrevented || event.button !== 0 || event.metaKey || event.ctrlKey || event.altKey || event.shiftKey) return
+    const link = (event.target as Element).closest<HTMLAnchorElement>('a[data-page]')
+    if (!link) return
+    event.preventDefault()
+    if (link.pathname === location.pathname) return
+    history.pushState(null, '', link.href)
+    setAddress(pageFromUrl())
+  }
 
   function onNavKey(event: KeyboardEvent<HTMLElement>) {
     if (event.altKey || event.metaKey || event.ctrlKey) return
@@ -74,9 +84,9 @@ export default function SoulPortfolio() {
     tabs[target].click()
   }
 
-  return <div className="wrap" ref={frame} data-section={page.id}>
+  return <div className="wrap" ref={frame} data-section={page.id} onClick={onPageClick}>
     <header>
-      <a className="brand" href="#intro" aria-label={zh ? '唐致烨 · 首页' : 'Zhiye Tang · Home'}>
+      <a className="brand" data-page href="/" aria-label={zh ? '唐致烨 · 首页' : 'Zhiye Tang · Home'}>
         <svg className="mark" viewBox="0 0 56 30" fill="#55ffff" aria-hidden="true">
           <path d="M0 0H25V6H20V11H15V16H10V21H6V24H25V30H0V19H5V14H10V9H15V6H0Z"/>
           <path d="M28 0H53V6H44V30H37V6H28Z"/>
@@ -84,7 +94,7 @@ export default function SoulPortfolio() {
         </svg>
       </a>
       <nav aria-label={zh ? '主页栏目' : 'Portfolio sections'} onKeyDown={onNavKey}>
-        {pages.map(item => <a key={item.id} href={'#' + item.id} aria-current={item === page ? 'page' : undefined}>
+        {pages.map(item => <a key={item.id} data-page href={`/${item.id}/`} aria-current={item === page ? 'page' : undefined}>
           {item[language]}
         </a>)}
       </nav>
@@ -99,13 +109,13 @@ export default function SoulPortfolio() {
       <div className="pages">
         <strong>{String(index + 1).padStart(2, '0')}</strong>
         <div>
-          {pages.map(item => <a key={item.id} href={'#' + item.id} aria-label={item[language]}
+          {pages.map(item => <a key={item.id} data-page href={`/${item.id}/`} aria-label={item[language]}
             title={item[language]} aria-current={item === page ? 'page' : undefined} />)}
         </div>
         {String(pages.length).padStart(2, '0')}
       </div>
-      <a href={'#' + next.id}>
-        <span>{next.id === 'intro' ? zh ? '返回' : 'Back to' : zh ? '下一页' : 'Next'}</span>
+      <a data-page href={`/${next.id}/`}>
+        <span>{next.id === 'about' ? zh ? '返回' : 'Back to' : zh ? '下一页' : 'Next'}</span>
         {next[language]}<ArrowRight aria-hidden="true" />
       </a>
     </footer>

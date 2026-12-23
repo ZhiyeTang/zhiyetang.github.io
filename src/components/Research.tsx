@@ -24,7 +24,7 @@ export function ResearchArchive({ language }: { language: Language }) {
   const zh = language === 'zh'
   const { research, patents } = books[language]
   return <section className="document archive">
-    <a className="back" href="#research"><ArrowLeft aria-hidden="true" />{zh ? '研究精选' : 'Selected research'}</a>
+    <a className="back" data-page href="/research/"><ArrowLeft aria-hidden="true" />{zh ? '研究精选' : 'Selected research'}</a>
     <h1>{zh ? '全部研究' : 'All research'}</h1>
     <Publications language={language} />
     <h2>{zh ? '研究项目' : 'Projects'}</h2>
@@ -44,7 +44,7 @@ export function Projects({ language, detailed = false }: { language: Language; d
     if (entry) dialog.current?.showModal()
   }, [entry])
 
-  const all = <a className="all" href="#research/2" onClick={() => dialog.current?.close()}>
+  const all = <a className="all" data-page href="/research/archive/" onClick={() => dialog.current?.close()}>
     {zh ? '全部研究' : 'All research'}<ArrowRight aria-hidden="true" />
   </a>
 

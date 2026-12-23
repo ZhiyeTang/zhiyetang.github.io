@@ -92,9 +92,9 @@ type Props = Localized & { section: PortfolioSection; archive: boolean }
 export default function PortfolioContent({ section, language, archive }: Props) {
   const zh = language === 'zh'
   switch (section) {
-    case 'intro':
+    case 'about':
       return <>
-        <Profile language={language} layout={section} />
+        <Profile language={language} layout="intro" />
         <div className="duo">
           <Projects language={language} />
           <section className="bio">
@@ -114,16 +114,16 @@ export default function PortfolioContent({ section, language, archive }: Props) 
     case 'life':
       return <Life language={language} profile={<Profile language={language} layout={section} />}
         projects={<Projects language={language} />} />
-    case 'essays':
+    case 'essay':
       return <section className="document">
         <h1>{zh ? '随笔' : 'Essay'}</h1>
         <div className="publications">
           <ul>
             <li>
-              <a href="/notes/frontier.html" hrefLang="zh-CN">
+              <a href={zh ? '/essay/frontier.html' : '/essay/frontier-en.html'} hrefLang={zh ? 'zh-CN' : 'en'}>
                 <span className="publication-meta">
                   <span>01</span>
-                  <span>{zh ? '中文' : 'Chinese'}</span>
+                  <span>{zh ? '中文' : 'English'}</span>
                 </span>
                 <span lang="en">
                   <strong>We Must Accelerate the Open-Source Frontier</strong>
