@@ -41,7 +41,7 @@ input:focus-visible+span{outline:2px solid var(--ink);outline-offset:2px}
 :is(#economy[data-mode="today"] .wage,#economy[data-mode="later"] .basic,.spend) .pulse{display:block;stroke:var(--paper);stroke-width:1.5;stroke-dasharray:4 40;animation:transfer 1.25s linear infinite}
 }
 @media(prefers-reduced-motion:reduce){.row i{transition:none}}
-.compare{display:grid;grid-template-columns:1fr 1fr;gap:8%;text-align:center;margin-top:24px}
+.compare{display:grid;grid-template-columns:1fr 1fr;column-gap:8%;text-align:center;margin-top:24px}
 .compare b{font-size:1.16em}
 .compare svg{display:block;width:100%;max-width:295px;margin:15px auto;color:var(--red)}
 .compare strong{display:block;font-size:1.14em}
@@ -57,7 +57,7 @@ input:focus-visible+span{outline:2px solid var(--ink);outline-offset:2px}
   .stages em{font-size:clamp(12px,3.65cqw,15px)}
   .row{font-size:clamp(14px,4cqw,17px);grid-template-columns:7.2em 1fr}
   #relation{font-size:clamp(15px,4.35cqw,18px)}
-  .compare{gap:4%;font-size:clamp(14px,4cqw,16px)}
+  .compare{column-gap:4%;font-size:clamp(14px,4cqw,16px)}
   .span,.ticks{font-size:clamp(13px,3.7cqw,16px)}
 }
 @media print{.pulse{display:none!important}}
@@ -87,5 +87,5 @@ html:lang(en) .compare b{font-size:1.05em;align-self:end}
 }
 @media(max-width:350px){
   .tools :is(button,.language),summary{padding-inline:4px}
-  html:lang(en) .compare{gap:2%;font-size:13px}
+  html:lang(en) .compare{column-gap:2%;font-size:13px}
 }
