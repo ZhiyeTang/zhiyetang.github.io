@@ -7,7 +7,7 @@ import { MarkdownBlockView } from './MarkdownBlockView'
 import Life from './Life'
 import PointArt from './PointArt'
 import Publications from './Publications'
-import { Projects, ResearchArchive } from './Research'
+import { Projects, ResearchDetails } from './Research'
 
 const schools = [...education].sort((a, b) => b.period.localeCompare(a.period))
 type Localized = { language: Language }
@@ -87,9 +87,9 @@ function Experience({ language }: Localized) {
   </section>
 }
 
-type Props = Localized & { section: PortfolioSection; archive: boolean }
+type Props = Localized & { section: PortfolioSection }
 
-export default function PortfolioContent({ section, language, archive }: Props) {
+export default function PortfolioContent({ section, language }: Props) {
   const zh = language === 'zh'
   switch (section) {
     case 'about':
@@ -107,10 +107,14 @@ export default function PortfolioContent({ section, language, archive }: Props) 
     case 'experience':
       return <Experience language={language} />
     case 'research':
-      return archive ? <ResearchArchive language={language} /> : <div className="split">
-        <Profile language={language} layout={section} />
-        <Projects language={language} detailed />
-      </div>
+      return <>
+        <div className="split">
+          <Profile language={language} layout={section} />
+          <Projects language={language} detailed />
+        </div>
+        <Publications language={language} />
+        <ResearchDetails language={language} />
+      </>
     case 'life':
       return <Life language={language} profile={<Profile language={language} layout={section} />}
         projects={<Projects language={language} />} />

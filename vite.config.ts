@@ -11,7 +11,7 @@ export default defineConfig({
         // GitHub Pages needs a physical index for each direct visit or refresh.
         const home = bundle['index.html']
         if (home?.type !== 'asset') this.error('Missing homepage HTML')
-        for (const route of ['about', 'experience', 'research', 'research/archive', 'life', 'essay', 'contact']) {
+        for (const route of ['about', 'experience', 'research', 'life', 'essay', 'contact']) {
           this.emitFile({ type: 'asset', fileName: `${route}/index.html`, source: home.source })
         }
       },

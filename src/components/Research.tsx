@@ -1,37 +1,49 @@
 import { useLayoutEffect, useRef, useState } from 'react'
-import { ArrowLeft, ArrowRight, ArrowUpRight, X } from '@phosphor-icons/react'
+import { ArrowUpRight, X } from '@phosphor-icons/react'
 import type { Language } from '../i18n/LanguageContext'
 import { books, type MarkdownBlock } from '../lib/books'
 import { MarkdownBlockView } from './MarkdownBlockView'
 import PointArt from './PointArt'
-import Publications from './Publications'
 
 const shapes = ['sphere', 'surface', 'ring'] as const
 
 function description(blocks: MarkdownBlock[]) {
-  const paragraphs = blocks.filter(block => block.type === 'paragraph')
-  const first = paragraphs[0]?.content ?? ''
-  const meta = first.match(/^\*([^*]+)\*$/)?.[1]
-  const text = paragraphs[meta ? 1 : 0]?.content ?? ''
-  return { meta, summary: text.replace(/\*\*|`/g, '').replace(/\[([^\]]+)\]\([^)]+\)/g, '$1') }
+  const content = blocks[0]?.type === 'heading' && blocks[0].level === 2 ? blocks.slice(1) : blocks
+  const first = content[0]
+  const meta = first?.type === 'paragraph' ? first.content.match(/^\*([^*]+)\*$/)?.[1] : undefined
+  const body = meta ? content.slice(1) : content
+  const text = body.find(block => block.type === 'paragraph')?.content ?? ''
+  return { meta, body, summary: text.replace(/\*\*|`/g, '').replace(/\[([^\]]+)\]\([^)]+\)/g, '$1') }
 }
 
 function Entry({ blocks }: { blocks: MarkdownBlock[] }) {
   return <article>{blocks.map((block, i) => <MarkdownBlockView key={i} block={block} />)}</article>
 }
 
-export function ResearchArchive({ language }: { language: Language }) {
+export function ResearchDetails({ language }: { language: Language }) {
   const zh = language === 'zh'
   const { research, patents } = books[language]
-  return <section className="document archive">
-    <a className="back" data-page href="/research/"><ArrowLeft aria-hidden="true" />{zh ? '研究精选' : 'Selected research'}</a>
-    <h1>{zh ? '全部研究' : 'All research'}</h1>
-    <Publications language={language} />
-    <h2>{zh ? '研究项目' : 'Projects'}</h2>
-    {research.map(entry => <Entry key={entry.title} blocks={entry.blocks} />)}
-    <h2>{zh ? '专利' : 'Patents'}</h2>
-    {patents.map(entry => <Entry key={entry.title} blocks={entry.blocks} />)}
-  </section>
+  const groups = [
+    { title: zh ? '专利' : 'Patents', entries: patents },
+    { title: zh ? '其他研究项目' : 'Other projects', entries: research.slice(shapes.length) },
+  ]
+  return groups.map(({ title, entries }) => entries.length > 0 && (
+    <section className="research-list" key={title}>
+      <h2>{title}<small>{entries.length}</small></h2>
+      {entries.map(({ title, blocks }) => {
+        const { meta, body } = description(blocks)
+        return <article key={title}>
+          <div>
+            <h3>{title}</h3>
+            {meta && <em>{meta}</em>}
+          </div>
+          <div>
+            {body.map((block, i) => <MarkdownBlockView key={i} block={block} />)}
+          </div>
+        </article>
+      })}
+    </section>
+  ))
 }
 
 export function Projects({ language, detailed = false }: { language: Language; detailed?: boolean }) {
@@ -44,14 +56,9 @@ export function Projects({ language, detailed = false }: { language: Language; d
     if (entry) dialog.current?.showModal()
   }, [entry])
 
-  const all = <a className="all" data-page href="/research/archive/" onClick={() => dialog.current?.close()}>
-    {zh ? '全部研究' : 'All research'}<ArrowRight aria-hidden="true" />
-  </a>
-
   return <section className="research">
     <div className="section-head">
       <h2>{zh ? <>研究项目<small>RESEARCH</small></> : 'Selected research'}</h2>
-      {detailed && all}
     </div>
     {research.map((entry, i) => {
       const parts = entry.title.match(/^(.+?)(?:：|: )(.+)$/)
@@ -78,7 +85,6 @@ export function Projects({ language, detailed = false }: { language: Language; d
           <X aria-hidden="true" />
         </button>
         {entry && <Entry blocks={entry.blocks} />}
-        {all}
       </div>
     </dialog>
   </section>

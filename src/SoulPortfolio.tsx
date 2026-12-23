@@ -20,22 +20,21 @@ const pages = [
 export type PortfolioSection = typeof pages[number]['id']
 
 function pageFromUrl() {
-  const [, name, subpage] = location.pathname.split('/')
-  const page = pages.find(item => item.id === name) ?? pages[0]
-  return { page, archive: page.id === 'research' && subpage === 'archive' }
+  const [, name] = location.pathname.split('/')
+  return pages.find(item => item.id === name) ?? pages[0]
 }
 
 export default function SoulPortfolio() {
   const { language, setLanguage } = useLanguageContext()
   const zh = language === 'zh'
-  const [{ page, archive }, setAddress] = useState(pageFromUrl)
+  const [page, setPage] = useState(pageFromUrl)
   const index = pages.indexOf(page)
   const next = pages[(index + 1) % pages.length]
   const frame = useRef<HTMLDivElement>(null)
   const main = useRef<HTMLElement>(null)
 
   useEffect(() => {
-    const readAddress = () => setAddress(pageFromUrl())
+    const readAddress = () => setPage(pageFromUrl())
     window.addEventListener('popstate', readAddress)
     return () => window.removeEventListener('popstate', readAddress)
   }, [])
@@ -50,12 +49,12 @@ export default function SoulPortfolio() {
     if (!frame.current?.querySelector('nav')?.contains(document.activeElement) && location.pathname !== '/') {
       main.current?.focus({ preventScroll: true })
     }
-  }, [page, archive])
+  }, [page])
 
   useGSAP(() => {
     if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return
     gsap.from(main.current, { opacity: .8, duration: .18, clearProps: 'opacity' })
-  }, { scope: frame, dependencies: [page, archive], revertOnUpdate: true })
+  }, { scope: frame, dependencies: [page], revertOnUpdate: true })
 
   function onPageClick(event: MouseEvent<HTMLDivElement>) {
     if (event.defaultPrevented || event.button !== 0 || event.metaKey || event.ctrlKey || event.altKey || event.shiftKey) return
@@ -64,7 +63,7 @@ export default function SoulPortfolio() {
     event.preventDefault()
     if (link.pathname === location.pathname) return
     history.pushState(null, '', link.href)
-    setAddress(pageFromUrl())
+    setPage(pageFromUrl())
   }
 
   function onNavKey(event: KeyboardEvent<HTMLElement>) {
@@ -103,7 +102,7 @@ export default function SoulPortfolio() {
       </button>
     </header>
     <main ref={main} tabIndex={-1} aria-label={page[language]}>
-      <PortfolioContent section={page.id} language={language} archive={archive} />
+      <PortfolioContent section={page.id} language={language} />
     </main>
     <footer>
       <div className="pages">

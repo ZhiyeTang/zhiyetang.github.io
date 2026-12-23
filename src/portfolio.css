@@ -22,7 +22,7 @@ body {
   background: radial-gradient(circle at 1px 1px, #1b33484f .85px, transparent 1.05px) 0 0/5px 5px;
 }
 button, input { font: inherit; cursor: pointer; color: inherit; padding: 0; border: 0; background: none; }
-.brand, nav a, .pages a, footer > a, .all, .back {
+.brand, nav a, .pages a, footer > a, .all {
   display: inline-flex;
   justify-content: center;
   align-items: center;
@@ -247,16 +247,15 @@ dialog {
   overscroll-behavior: contain;
 }
 dialog::backdrop { background: #020711c7; backdrop-filter: blur(8px); }
-.detail .all { margin-top: 18px; }
-nav a:not([aria-current]):hover, footer > a:hover, .lang:hover, .section-head .all:hover, .all:hover, .back:hover { color: var(--pink); }
+nav a:not([aria-current]):hover, footer > a:hover, .lang:hover, .section-head .all:hover, .all:hover { color: var(--pink); }
 .portfolio-wear { position: absolute; inset: 0; pointer-events: none; }
 main:focus { outline: none; }
-.links svg, .lang svg, .project svg, .all svg, .back svg, footer svg, .deck button svg, .playlist svg, .close svg {
+.links svg, .lang svg, .project svg, .all svg, footer svg, .deck button svg, .playlist svg, .close svg {
   width: 1em;
   height: 1em;
 }
 p a svg { margin-left: .12em; }
-.all, .back { gap: 8px; }
+.all { gap: 8px; }
 
 .document { margin: clamp(36px, 6vh, 80px) 0; overflow-wrap: anywhere; }
 .document h1 { font-size: clamp(36px, 4vw, 56px); margin-bottom: 32px; }
@@ -266,9 +265,11 @@ dl > div, article + article { border-top: 1px solid var(--line); padding: 18px 0
 dt, article em { font: 14px var(--mono); color: var(--pink); }
 dd h3, article h2 { font-size: 20px; margin: 8px 0; }
 dd p + p, article p + p { margin-top: .6em; }
-.archive { max-width: 76ch; margin-inline: auto; }
-.back { margin-bottom: 24px; }
-.archive > h2 { margin: 36px 0 20px; font-size: 26px; }
+.research-list { border-top: 1px solid var(--line); padding-block: clamp(24px, 4vh, 48px); }
+.research-list article { display: grid; grid-template-columns: 32% 1fr; gap: 6%; overflow-wrap: anywhere; }
+.research-list h3 { font-size: 18px; line-height: 1.35; margin: 0 0 6px; }
+.research-list article + article { border-top-style: dashed; }
+.research-list article em { font-size: 13px; }
 article { padding: 14px 0; }
 article img { max-width: 100%; }
 article h2::before { content: none; }
@@ -386,8 +387,8 @@ body:has(dialog[open]) { overflow: hidden; }
   .project > svg { font-size: 16px; }
   .profile { border-bottom: 1px solid var(--line); }
   .profile p + p { display: none; }
+  .research-list article { grid-template-columns: 1fr; gap: 10px; }
   .split .research { display: block; padding: 22px 0 6px; }
-  .split .section-head .all { font-size: 13px; margin-bottom: 12px; }
   .split .project { padding-block: 20px; gap: 14px; align-items: start; }
   .split .project canvas { width: 21%; margin-top: 5px; }
   .paper b { font-size: 15px; margin-block: 5px; }
@@ -413,5 +414,4 @@ body:has(dialog[open]) { overflow: hidden; }
   .project > svg { display: none; }
   .paper small { display: block; margin-top: 4px; }
   .section-head h2 { font-size: 17px; }
-  .split .section-head .all { font-size: 12px; }
 }
