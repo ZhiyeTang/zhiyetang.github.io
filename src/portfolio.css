@@ -47,7 +47,7 @@ svg { flex: none; vertical-align: middle; }
 header, footer, nav, .links, .section-head, .pages, .badge { display: flex; align-items: center; }
 header, footer, .section-head { justify-content: space-between; }
 header { height: clamp(74px, 10vh, 96px); border-bottom: 1px solid var(--line); gap: clamp(32px, 5vw, 78px); }
-.mark { width: 40px; color: var(--cyan); filter: drop-shadow(0 0 7px #51f4ff38); }
+.mark { width: 40px; }
 nav { gap: clamp(25px, 3vw, 44px); height: 100%; margin-right: auto; }
 header a, header button {
   height: 100%;

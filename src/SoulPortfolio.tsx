@@ -77,10 +77,10 @@ export default function SoulPortfolio() {
   return <div className="wrap" ref={frame} data-section={page.id}>
     <header>
       <a className="brand" href="#intro" aria-label={zh ? '唐致烨 · 首页' : 'Zhiye Tang · Home'}>
-        <svg className="mark" viewBox="0 0 46 24" fill="currentColor" aria-hidden="true">
-          <path d="M0 0H21V6H18V9H15V12H12V15H9V18H21V24H0V18H3V15H6V12H9V9H12V6H0Z"/>
-          <path d="M24 0H45V6H38V24H31V6H24Z"/>
-          <path fill="var(--pink)" d="M24 18H29V24H24Z"/>
+        <svg className="mark" viewBox="0 0 56 30" fill="#55ffff" aria-hidden="true">
+          <path d="M0 0H25V6H20V11H15V16H10V21H6V24H25V30H0V19H5V14H10V9H15V6H0Z"/>
+          <path d="M28 0H53V6H44V30H37V6H28Z"/>
+          <rect fill="#ff56ff" x="50" y="24" width="6" height="6"/>
         </svg>
       </a>
       <nav aria-label={zh ? '主页栏目' : 'Portfolio sections'} onKeyDown={onNavKey}>
